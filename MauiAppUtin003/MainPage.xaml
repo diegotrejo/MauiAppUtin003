@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppUtin003.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25">
+            
+            <Label Text="Id:"></Label>
+            <Entry x:Name="txtId" Placeholder="Ingrese Id"></Entry>
+            
+            <Label Text="Nombre:"></Label>
+            <Entry x:Name="txtNombre" Placeholder="Ingrese Nombre"></Entry>
+
+            <Label Text="Apellido:"></Label>
+            <Entry x:Name="txtApellido" Placeholder="Ingrese Apellido"></Entry>
+
+            <Label Text="Edad:"></Label>
+            <Entry x:Name="txtEdad" Placeholder="Ingrese Edad"></Entry>
+
+            <Label Text="Dirección:"></Label>
+            <Entry x:Name="txtDireccion" Placeholder="Ingrese Dirección"></Entry>
+
+            <Button Text="Crear" x:Name="btnCrear" Clicked="btnCrear_Clicked"></Button>
+            <Button Text="Guardar" x:Name="btnGuardar" Clicked="btnGuardar_Clicked"></Button>
+            <Button Text="Leer" x:Name="btnLeer" Clicked="btnLeer_Clicked"></Button>
+            <Button Text="Eliminar" x:Name="btnEliminar" Clicked="btnEliminar_Clicked"></Button>
+            
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
