@@ -1,4 +1,6 @@
-﻿namespace MauiAppUtin003
+﻿using Microsoft.Maui.Storage;
+
+namespace MauiAppUtin003
 {
     public partial class MainPage : ContentPage
     {
@@ -8,6 +10,34 @@
         public MainPage()
         {
             InitializeComponent();
+
+            LeerDesdePreferences();
+            txtId.Text = persona.Id.ToString();
+            txtNombre.Text = persona.Nombre;
+            txtApellido.Text = persona.Apellido;
+            txtEdad.Text = persona.Edad.ToString();
+            txtDireccion.Text = persona.Direccion;
+        }
+
+        private void GuardarEnPreferences()
+        {
+            Preferences.Set("id", persona.Id);
+            Preferences.Set("nombre", persona.Nombre);
+            Preferences.Set("apellido", persona.Apellido);
+            Preferences.Set("edad", persona.Edad);
+            Preferences.Set("direccion", persona.Direccion);
+        }
+
+        private void LeerDesdePreferences()
+        {
+            if (persona == null)
+                persona = new Persona();
+
+            persona.Id = Preferences.Get("id", 0);
+            persona.Nombre = Preferences.Get("nombre", "");
+            persona.Apellido = Preferences.Get("apellido", "");
+            persona.Edad = Preferences.Get("edad", 0);
+            persona.Direccion = Preferences.Get("direccion", "");
         }
 
         private void btnGuardar_Clicked(object sender, EventArgs e)
@@ -20,6 +50,7 @@
                 persona.Edad = int.Parse(txtEdad.Text);
                 persona.Direccion = txtDireccion.Text;
                 personas.Update(persona);
+                GuardarEnPreferences();
                 DisplayAlert("Success", "Persona actualizada exitosamente.", "OK");
             }
             catch (Exception ex)
@@ -54,6 +85,7 @@
                     int.Parse(txtEdad.Text),
                     txtDireccion.Text
                 );
+                GuardarEnPreferences();
                 DisplayAlert("Success", "Persona creada exitosamente.", "OK");
             }
             catch (Exception ex) {
@@ -71,6 +103,7 @@
                 txtEdad.Text = "";
                 txtDireccion.Text = "";
                 txtId.Text = "";
+
                 DisplayAlert("Success", "Persona eliminada exitosamente.", "OK");
             }
             catch (Exception ex)
